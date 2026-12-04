@@ -1,30 +1,24 @@
-import { Head, router, usePage } from '@inertiajs/react';
-import { Button } from '@/components/ui/button';
-
-interface PageProps {
-    auth: {
-        user: { id: number; name: string; email: string } | null;
-    };
-    [key: string]: unknown;
-}
+import { Head, Link } from '@inertiajs/react';
+import { buttonVariants } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import AdminLayout from '@/layouts/AdminLayout';
 
 export default function Dashboard() {
-    const { auth } = usePage<PageProps>().props;
-
     return (
-        <>
+        <AdminLayout>
             <Head title="Dashboard Admin" />
-            <div className="mx-auto max-w-4xl p-8">
-                <div className="flex items-center justify-between border-b pb-4">
-                    <div>
-                        <h1 className="text-2xl font-bold">Dashboard CMS</h1>
-                        <p className="text-sm text-muted-foreground">Halo, {auth.user?.name}</p>
-                    </div>
-                    <Button variant="outline" onClick={() => router.post('/logout')}>
-                        Logout
-                    </Button>
-                </div>
-            </div>
-        </>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle>Selamat Datang di CMS Company Profile</CardTitle>
+                    <CardDescription>Kelola konten yang tampil di halaman publik.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Link href="/admin/services" className={buttonVariants()}>
+                        Kelola Layanan
+                    </Link>
+                </CardContent>
+            </Card>
+        </AdminLayout>
     );
 }

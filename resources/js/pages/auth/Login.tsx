@@ -1,7 +1,7 @@
+import { Button } from "@/components/ui/button";
 import { CardHeader, Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@base-ui/react/button";
 import { Head, useForm } from "@inertiajs/react";
 
 export default function Login() {
@@ -18,7 +18,7 @@ export default function Login() {
 
   return (
     <>
-      <Head title="login">
+      <Head title="login"/>
         <div className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
           <Card className="w-full max-w-sm">
             <CardHeader>Please login with your email and password</CardHeader>
@@ -62,7 +62,6 @@ export default function Login() {
             </CardContent>
           </Card>
         </div>
-      </Head>
     </>
   );
 }
