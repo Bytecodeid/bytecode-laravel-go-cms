@@ -1,8 +1,11 @@
 package session
 
 import (
+	"errors"
+
 	"go.laravel.com/auth"
 	"go.laravel.com/inertia"
+	"go.laravel.com/rate"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
@@ -31,9 +34,24 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	if err := auth.Attempt(r, form.Email, form.Password, form.Remember); err != nil {
+	limit := rate.PerMinute(5)
+	key := "login:" + form.Email + "|" + r.IP()
+
+	if _, err := rate.Check(r, key, limit); err != nil {
+		if tooMany, ok := errors.AsType[*rate.TooManyAttemptsError](err); ok {
+			return web.Fail(tooMany.On("email", "Terlalu banyak percobaan masuk. Silakan coba lagi nanti."))
+		}
+
 		return web.Fail(err)
 	}
+
+	if err := auth.Attempt(r, form.Email, form.Password, form.Remember); err != nil {
+		_ = rate.Hit(r, key, limit)
+
+		return web.Fail(err)
+	}
+
+	_ = rate.Clear(r, key)
 
 	return auth.RedirectIntendedRoute("dashboard")
 }
@@ -44,5 +62,5 @@ func Destroy(r *web.Request) *web.Response {
 	}
 
 	inertia.ClearHistory(r)
-	return web.Redirect("/")
+	return web.RedirectRoute("login")
 }

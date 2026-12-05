@@ -4,7 +4,7 @@ import { wgslVitePlugin } from '@vgpu/wgsl/loader-vite';
 import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
 import { defineConfig, lazyPlugins } from 'vite-plus';
-import path from 'node:path'
+import path from 'node:path';
 
 export default defineConfig({
     lint: {
@@ -34,7 +34,7 @@ export default defineConfig({
     },
     resolve: {
         alias: {
-            '@': path.resolve(import.meta.dirname, "resources/js")
-        }
-    }
+            '@': path.resolve(import.meta.dirname, 'resources/js'),
+        },
+    },
 });
